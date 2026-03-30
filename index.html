@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Tech Solutions - Innovative Technology</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary-color: #64748b;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-light: #0f172a;
+            --bg-dark: #f8fafc;
+            --text-dark: #f1f5f9;
+            --text-light: #94a3b8;
+            --card-bg: #1e293b;
+            --border-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            transition: var(--transition);
+            overflow-x: hidden;
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        [data-theme="dark"] .navbar {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            position: relative;
+            padding: 0.5rem 1rem !important;
+            transition: var(--transition);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 80%;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            border-radius: 50px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #e0f2fe 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .hero-section {
+            background: linear-gradient(135deg, var(--bg-light) 0%, #1e293b 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--text-dark) 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-buttons {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        /* Floating Shapes Animation */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape-1 {
+            width: 300px;
+            height: 300px;
+            background: var(--primary-color);
+            top: -150px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 200px;
+            height: 200px;
+            background: var(--primary-color);
+            bottom: -100px;
+            left: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Cards */
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #3b82f6 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .testimonial-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-color);
+        }
+
+        /* FAQ Accordion */
+        .accordion-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px !important;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .accordion-button {
+            background: var(--card-bg);
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 1.5rem;
+            border: none;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+            border-color: transparent;
+        }
+
+        /* Team Section */
+        .team-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .team-card:hover .team-img {
+            transform: scale(1.05);
+        }
+
+        /* Skills Progress */
+        .skill-bar {
+            height: 10px;
+            background: var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #3b82f6 100%);
+            border-radius: 10px;
+            transition: width 1s ease-out;
+        }
+
+        /* Process Timeline */
+        .process-step {
+            position: relative;
+            padding: 2rem;
+            background: var(--card-bg);
+            border-radius: 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: var(--border-color);
+            z-index: -1;
+        }
+
+        .process-step:last-child::before {
+            display: none;
+        }
+
+        .process-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: var(--card-bg);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control {
+            background: var(--bg-light);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            background: var(--card-bg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+
+        .footer-link {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: var(--transition);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-link:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+            width: 50px;
+            height: 26px;
+            background: var(--border-color);
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .theme-toggle::after {
+            content: '';
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: var(--transition);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        [data-theme="dark"] .theme-toggle {
+            background: var(--primary-color);
+        }
+
+        [data-theme="dark"] .theme-toggle::after {
+            left: 26px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: var(--primary-hover);
+        }
+
+        /* Page Sections */
+        .page-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .process-step::before {
+                display: none;
+            }
+            
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Loading Animation */
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Success Message */
+        .alert-success {
+            background: #10b981;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 1rem;
+            display: none;
+        }
+
+        .alert-success.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="bi bi-cpu-fill me-2"></i>NextGen Tech
+            </a>
+            <button class="navbar-toggler border-0" type="button" id="mobileMenuBtn">
+                <i class="bi bi-list fs-2"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <div class="theme-toggle" id="themeToggle" role="button" aria-label="Toggle dark mode"></div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu d-lg-none" id="mobileMenu" style="display: none; position: fixed; top: 70px; left: 0; right: 0; background: var(--card-bg); z-index: 999; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <ul class="list-unstyled mb-0">
+            <li><a class="nav-link d-block py-2" href="#home">Home</a></li>
+            <li><a class="nav-link d-block py-2" href="#about">About</a></li>
+            <li><a class="nav-link d-block py-2" href="#services">Services</a></li>
+            <li><a class="nav-link d-block py-2" href="#contact">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="home" class="page-section pt-0">
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="floating-shape shape-1"></div>
+            <div class="floating-shape shape-2"></div>
+            <div class="container">
+                <div class="row align-items-center min-vh-100 pt-5">
+                    <div class="col-lg-6 hero-content">
+                        <h1>Innovative Technology for a Smarter Future</h1>
+                        <p>We build modern digital solutions that transform businesses and drive growth in the digital age.</p>
+                        <div class="hero-buttons d-flex flex-wrap gap-3">
+                            <a href="#contact" class="btn btn-primary btn-lg">Get Started</a>
+                            <a href="#services" class="btn btn-outline-primary btn-lg">View Services</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block">
+                        <div class="position-relative">
+                            <div class="card border-0 shadow-lg rounded-4 p-4 bg-white" style="transform: rotate(-2deg);">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div class="bg-primary rounded-circle p-2 me-3">
+                                        <i class="bi bi-code-slash text-white fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Web Development</h6>
+                                        <small class="text-muted">Modern Solutions</small>
+                                    </div>
+                                </div>
+                                <div class="progress mb-2" style="height: 8px;">
+                                    <div class="progress-bar bg-primary" style="width: 85%"></div>
+                                </div>
+                            </div>
+                            <div class="card border-0 shadow-lg rounded-4 p-4 bg-white position-absolute" style="top: 100px; right: -20px; transform: rotate(3deg); z-index: -1;">
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-success rounded-circle p-2 me-3">
+                                        <i class="bi bi-phone text-white fs-4"></i>
+                                    </div>
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">Mobile Apps</h6>
+                                        <small class="text-muted">iOS & Android</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Preview -->
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Our Services</h2>
+                <p class="text-muted">Comprehensive digital solutions for your business</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-globe"></i>
+                        </div>
+                        <h4>Web Development</h4>
+                        <p class="text-muted">Custom websites and web applications built with modern technologies.</p>
+                        <a href="#services" class="text-primary text-decoration-none fw-semibold">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-phone"></i>
+                        </div>
+                        <h4>Mobile Apps</h4>
+                        <p class="text-muted">Native and cross-platform mobile applications for iOS and Android.</p>
+                        <a href="#services" class="text-primary text-decoration-none fw-semibold">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-palette"></i>
+                        </div>
+                        <h4>UI/UX Design</h4>
+                        <p class="text-muted">User-centered design that creates engaging digital experiences.</p>
+                        <a href="#services" class="text-primary text-decoration-none fw-semibold">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="bi bi-cloud"></i>
+                        </div>
+                        <h4>Cloud Solutions</h4>
+                        <p class="text-muted">Scalable cloud infrastructure and migration services.</p>
+                        <a href="#services" class="text-primary text-decoration-none fw-semibold">Learn more <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Testimonials -->
+        <div class="bg-light py-5" style="background: var(--bg-light) !important;">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">What Clients Say</h2>
+                    <p class="text-muted">Trusted by businesses worldwide</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" alt="Client" class="testimonial-avatar me-3">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Sarah Johnson</h6>
+                                    <small class="text-muted">CEO, TechStart</small>
+                                </div>
+                            </div>
+                            <p class="mb-0">"NextGen transformed our digital presence completely. Their team delivered beyond expectations."</p>
+                            <div class="mt-3 text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" alt="Client" class="testimonial-avatar me-3">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Michael Chen</h6>
+                                    <small class="text-muted">Director, InnovateCo</small>
+                                </div>
+                            </div>
+                            <p class="mb-0">"Professional, responsive, and incredibly skilled. The mobile app they built increased our revenue by 40%."</p>
+                            <div class="mt-3 text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="testimonial-card">
+                            <div class="d-flex align-items-center mb-3">
+                                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop" alt="Client" class="testimonial-avatar me-3">
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Emily Davis</h6>
+                                    <small class="text-muted">Founder, DesignHub</small>
+                                </div>
+                            </div>
+                            <p class="mb-0">"Their UI/UX design work is exceptional. User engagement on our platform has never been higher."</p>
+                            <div class="mt-3 text-warning">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="text-muted">Find answers to common questions</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                                    What technologies do you specialize in?
+                                </button>
+                            </h2>
+                            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    We specialize in modern web technologies including React, Angular, Vue.js, Node.js, Python, and cloud platforms like AWS, Azure, and Google Cloud.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                                    How long does a typical project take?
+                                </button>
+                            </h2>
+                            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Project timelines vary based on complexity. A simple website takes 2-4 weeks, while complex applications may take 3-6 months. We provide detailed timelines during consultation.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                                    Do you provide ongoing support?
+                                </button>
+                            </h2>
+                            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    Yes! We offer comprehensive maintenance packages including 24/7 support, regular updates, security monitoring, and performance optimization.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                                    What is your pricing model?
+                                </button>
+                            </h2>
+                            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body text-muted">
+                                    We offer flexible pricing based on project scope: fixed-price for defined projects, hourly rates for ongoing work, and retainer models for long-term partnerships.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter -->
+        <div class="bg-primary text-white py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 mb-4 mb-lg-0">
+                        <h3 class="fw-bold mb-2">Subscribe to Our Newsletter</h3>
+                        <p class="mb-0 opacity-75">Get the latest tech insights and updates delivered to your inbox.</p>
+                    </div>
+                    <div class="col-lg-6">
+                        <form class="d-flex gap-2" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                            <input type="email" class="form-control" placeholder="Enter your email" required style="background: rgba(255,255,255,0.2); border: none; color: white;">
+                            <button type="submit" class="btn btn-light text-primary fw-bold px-4">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT PAGE ==================== -->
+    <section id="about" class="page-section" style="display: none;">
+        <div class="container">
+            <!-- Company Introduction -->
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h6 class="text-primary fw-bold mb-2">ABOUT US</h6>
+                    <h2 class="section-title mb-4">Building Digital Excellence Since 2015</h2>
+                    <p class="text-muted mb-4">NextGen Tech Solutions is a leading technology company dedicated to delivering innovative digital solutions. We combine technical expertise with creative thinking to help businesses thrive in the digital era.</p>
+                    
+                    <div class="row g-4 mb-4">
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="bi bi-bullseye text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Our Mission</h5>
+                                    <p class="text-muted small mb-0">To empower businesses with modern technology that drives growth and innovation.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="d-flex align-items-start">
+                                <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                    <i class="bi bi-eye text-primary fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="fw-bold mb-1">Our Vision</h5>
+                                    <p class="text-muted small mb-0">To become a global leader in digital innovation and technology solutions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-4 text-center">
+                        <div>
+                            <h3 class="fw-bold text-primary mb-0">150+</h3>
+                            <small class="text-muted">Projects Completed</small>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold text-primary mb-0">50+</h3>
+                            <small class="text-muted">Happy Clients</small>
+                        </div>
+                        <div>
+                            <h3 class="fw-bold text-primary mb-0">25+</h3>
+                            <small class="text-muted">Team Members</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=600&fit=crop" alt="Team" class="img-fluid rounded-4 shadow-lg">
+                        <div class="position-absolute bottom-0 start-0 m-4 bg-white rounded-4 p-4 shadow-lg">
+                            <div class="d-flex align-items-center">
+                                <div class="bg-success rounded-circle p-2 me-3">
+                                    <i class="bi bi-check-lg text-white"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-bold">Certified Experts</h6>
+                                    <small class="text-muted">Industry Recognized</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="py-5">
+                <div class="text-center mb-5">
+                    <h6 class="text-primary fw-bold mb-2">OUR TEAM</h6>
+                    <h2 class="section-title">Meet The Experts</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="team-card">
+                            <div class="overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop" alt="Team Member" class="team-img">
+                            </div>
+                            <div class="p-4 text-center">
+                                <h5 class="fw-bold mb-1">David Miller</h5>
+                                <p class="text-primary mb-2">CEO & Founder</p>
+                                <p class="text-muted small mb-3">15+ years in tech leadership</p>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-linkedin"></i></a>
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-twitter"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="team-card">
+                            <div class="overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop" alt="Team Member" class="team-img">
+                            </div>
+                            <div class="p-4 text-center">
+                                <h5 class="fw-bold mb-1">Jennifer Lee</h5>
+                                <p class="text-primary mb-2">CTO</p>
+                                <p class="text-muted small mb-3">Cloud Architecture Expert</p>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-linkedin"></i></a>
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-github"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="team-card">
+                            <div class="overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" alt="Team Member" class="team-img">
+                            </div>
+                            <div class="p-4 text-center">
+                                <h5 class="fw-bold mb-1">Robert Taylor</h5>
+                                <p class="text-primary mb-2">Lead Developer</p>
+                                <p class="text-muted small mb-3">Full-Stack Specialist</p>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-linkedin"></i></a>
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-stack-overflow"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="team-card">
+                            <div class="overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop" alt="Team Member" class="team-img">
+                            </div>
+                            <div class="p-4 text-center">
+                                <h5 class="fw-bold mb-1">Amanda White</h5>
+                                <p class="text-primary mb-2">UI/UX Director</p>
+                                <p class="text-muted small mb-3">Design Systems Expert</p>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-linkedin"></i></a>
+                                    <a href="#" class="social-icon" style="width: 35px; height: 35px; background: var(--bg-light); color: var(--text-dark);"><i class="bi bi-dribbble"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Skills Section -->
+            <div class="py-5">
+                <div class="text-center mb-5">
+                    <h6 class="text-primary fw-bold mb-2">EXPERTISE</h6>
+                    <h2 class="section-title">Our Technical Skills</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">HTML5/CSS3</span>
+                            <span class="text-primary fw-bold">95%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="95%"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">JavaScript</span>
+                            <span class="text-primary fw-bold">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">React/Vue</span>
+                            <span class="text-primary fw-bold">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="88%"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">Bootstrap</span>
+                            <span class="text-primary fw-bold">92%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="92%"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">Node.js</span>
+                            <span class="text-primary fw-bold">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="85%"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="fw-semibold">Cloud Services</span>
+                            <span class="text-primary fw-bold">87%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-progress" style="width: 0%" data-width="87%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SERVICES PAGE ==================== -->
+    <section id="services" class="page-section" style="display: none;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary fw-bold mb-2">SERVICES</h6>
+                <h2 class="section-title">What We Offer</h2>
+                <p class="text-muted">Comprehensive solutions tailored to your needs</p>
+            </div>
+
+            <!-- Main Services -->
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <div class="service-card h-100">
+                        <div class="d-flex align-items-start">
+                            <div class="service-icon flex-shrink-0">
+                                <i class="bi bi-globe"></i>
+                            </div>
+                            <div class="ms-4">
+                                <h4 class="fw-bold mb-3">Web Development</h4>
+                                <p class="text-muted mb-3">We create responsive, high-performance websites and web applications using modern frameworks and best practices.</p>
+                                <ul class="list-unstyled text-muted mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Custom Website Design</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>E-Commerce Solutions</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Progressive Web Apps</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>API Development</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Quote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-card h-100">
+                        <div class="d-flex align-items-start">
+                            <div class="service-icon flex-shrink-0">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <div class="ms-4">
+                                <h4 class="fw-bold mb-3">Mobile App Development</h4>
+                                <p class="text-muted mb-3">Native and cross-platform mobile applications that deliver exceptional user experiences on iOS and Android.</p>
+                                <ul class="list-unstyled text-muted mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>iOS Development</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Android Development</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>React Native/Flutter</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>App Maintenance</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Quote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-card h-100">
+                        <div class="d-flex align-items-start">
+                            <div class="service-icon flex-shrink-0">
+                                <i class="bi bi-palette"></i>
+                            </div>
+                            <div class="ms-4">
+                                <h4 class="fw-bold mb-3">UI/UX Design</h4>
+                                <p class="text-muted mb-3">User-centered design solutions that combine aesthetics with functionality to create engaging digital experiences.</p>
+                                <ul class="list-unstyled text-muted mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>User Research</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Wireframing & Prototyping</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Visual Design</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Usability Testing</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Quote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="service-card h-100">
+                        <div class="d-flex align-items-start">
+                            <div class="service-icon flex-shrink-0">
+                                <i class="bi bi-cloud"></i>
+                            </div>
+                            <div class="ms-4">
+                                <h4 class="fw-bold mb-3">Cloud Solutions</h4>
+                                <p class="text-muted mb-3">Scalable cloud infrastructure setup, migration, and management services for modern businesses.</p>
+                                <ul class="list-unstyled text-muted mb-4">
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Cloud Migration</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>AWS/Azure/GCP Setup</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>DevOps Services</li>
+                                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>24/7 Monitoring</li>
+                                </ul>
+                                <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Get Quote</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Process Section -->
+            <div class="py-5">
+                <div class="text-center mb-5">
+                    <h6 class="text-primary fw-bold mb-2">PROCESS</h6>
+                    <h2 class="section-title">How We Work</h2>
+                </div>
+                <div class="row g-4 position-relative">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="process-step">
+                            <div class="process-number">1</div>
+                            <h5 class="fw-bold mb-2">Discovery</h5>
+                            <p class="text-muted small mb-0">We analyze your requirements and understand your business goals.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="process-step">
+                            <div class="process-number">2</div>
+                            <h5 class="fw-bold mb-2">Strategy</h5>
+                            <p class="text-muted small mb-0">We create a detailed roadmap and technical architecture.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="process-step">
+                            <div class="process-number">3</div>
+                            <h5 class="fw-bold mb-2">Development</h5>
+                            <p class="text-muted small mb-0">We build your solution using agile methodologies.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="process-step">
+                            <div class="process-number">4</div>
+                            <h5 class="fw-bold mb-2">Delivery</h5>
+                            <p class="text-muted small mb-0">We deploy, test, and provide ongoing support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="bg-primary rounded-4 p-5 text-center text-white mt-5">
+                <h3 class="fw-bold mb-3">Ready to Start Your Project?</h3>
+                <p class="mb-4 opacity-75">Let's discuss how we can help transform your business with technology.</p>
+                <button class="btn btn-light btn-lg text-primary fw-bold px-5" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'})">Contact Us Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT PAGE ==================== -->
+    <section id="contact" class="page-section" style="display: none;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h6 class="text-primary fw-bold mb-2">CONTACT</h6>
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="text-muted">We'd love to hear from you. Send us a message!</p>
+            </div>
+
+            <div class="row g-5">
+                <!-- Contact Form -->
+                <div class="col-lg-8">
+                    <div class="contact-form">
+                        <div class="alert alert-success mb-4" id="successMessage">
+                            <i class="bi bi-check-circle-fill me-2"></i>Thank you! Your message has been sent successfully.
+                        </div>
+                        <form id="contactForm" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Your Name *</label>
+                                    <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+                                    <div class="invalid-feedback">Please enter your name.</div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Email Address *</label>
+                                    <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+                                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Subject *</label>
+                                    <input type="text" class="form-control" id="subject" placeholder="Project Inquiry" required>
+                                    <div class="invalid-feedback">Please enter a subject.</div>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-semibold">Message *</label>
+                                    <textarea class="form-control" id="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+                                    <div class="invalid-feedback">Please enter your message.</div>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                                        <span id="submitText">Send Message</span>
+                                        <span id="submitSpinner" class="spinner-border spinner-border-sm ms-2 d-none"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="col-lg-4">
+                    <div class="card border-0 rounded-4 shadow-sm mb-4" style="background: var(--card-bg);">
+                        <div class="card-body p-4">
+                            <h5 class="fw-bold mb-4">Contact Information</h5>
+                            
+                            <div class="d-flex mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-geo-alt text-primary fs-5"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-1">Address</h6>
+                                    <p class="text-muted mb-0">123 Tech Street, Silicon Valley<br>CA 94025, USA</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-envelope text-primary fs-5"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-1">Email</h6>
+                                    <p class="text-muted mb-0">info@nextgentech.com<br>support@nextgentech.com</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex mb-4">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-telephone text-primary fs-5"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-1">Phone</h6>
+                                    <p class="text-muted mb-0">+1 (555) 123-4567<br>+1 (555) 987-6543</p>
+                                </div>
+                            </div>
+
+                            <div class="d-flex">
+                                <div class="flex-shrink-0">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3">
+                                        <i class="bi bi-clock text-primary fs-5"></i>
+                                    </div>
+                                </div>
+                                <div class="ms-3">
+                                    <h6 class="fw-bold mb-1">Working Hours</h6>
+                                    <p class="text-muted mb-0">Mon - Fri: 9AM - 6PM<br>Sat: 10AM - 2PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="card border-0 rounded-4 shadow-sm" style="background: var(--card-bg);">
+                        <div class="card-body p-4">
+                            <h6 class="fw-bold mb-3">Follow Us</h6>
+                            <div class="d-flex gap-2">
+                                <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                                <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                                <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                                <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                                <a href="#" class="social-icon"><i class="bi bi-github"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Google Map -->
+            <div class="mt-5 rounded-4 overflow-hidden shadow-sm" style="height: 400px;">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d101459.648094686!2d-122.203462!3d37.402214!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808fb68ad0cfc739%3A0x7eb356b66bd4b50e!2sSilicon%20Valley!5e0!3m2!1sen!2sus!4v1699999999999!5m2!1sen!2sus" 
+                    width="100%" 
+                    height="100%" 
+                    style="border:0; filter: grayscale(20%);" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <h4 class="fw-bold mb-3"><i class="bi bi-cpu-fill me-2"></i>NextGen Tech</h4>
+                    <p class="text-muted mb-4">Empowering businesses with innovative technology solutions since 2015.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-3">Quick Links</h6>
+                    <a href="#home" class="footer-link">Home</a>
+                    <a href="#about" class="footer-link">About</a>
+                    <a href="#services" class="footer-link">Services</a>
+                    <a href="#contact" class="footer-link">Contact</a>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold mb-3">Services</h6>
+                    <a href="#services" class="footer-link">Web Dev</a>
+                    <a href="#services" class="footer-link">Mobile Apps</a>
+                    <a href="#services" class="footer-link">UI/UX Design</a>
+                    <a href="#services" class="footer-link">Cloud</a>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="fw-bold mb-3">Newsletter</h6>
+                    <p class="text-muted small mb-3">Subscribe for tech insights and updates.</p>
+                    <form class="d-flex gap-2" onsubmit="event.preventDefault();">
+                        <input type="email" class="form-control form-control-sm" placeholder="Your email" style="background: rgba(255,255,255,0.1); border: none; color: white;">
+                        <button type="submit" class="btn btn-primary btn-sm">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr class="border-secondary mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <p class="text-muted mb-0">&copy; 2024 NextGen Tech Solutions. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-muted text-decoration-none me-3 small">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none small">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="backToTop">
+        <i class="bi bi-arrow-up"></i>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script>
+        // Page Navigation System
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected page
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.style.display = 'block';
+                selectedPage.classList.add('fade-in');
+                
+                // Animate skill bars if about page
+                if (pageId === 'about') {
+                    setTimeout(animateSkills, 300);
+                }
+            }
+            
+            // Update active nav link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + pageId) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Close mobile menu if open
+            document.getElementById('mobileMenu').style.display = 'none';
+        }
+
+        // Handle navigation clicks
+        document.querySelectorAll('.nav-link, .navbar-brand, .footer-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    e.preventDefault();
+                    const pageId = href.substring(1);
+                    showPage(pageId);
+                    
+                    // Update URL without jumping
+                    history.pushState(null, null, '#' + pageId);
+                }
+            });
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('popstate', function() {
+            const hash = window.location.hash || '#home';
+            const pageId = hash.substring(1);
+            showPage(pageId);
+        });
+
+        // Initialize page based on URL hash
+        const initialHash = window.location.hash || '#home';
+        showPage(initialHash.substring(1));
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.style.display = mobileMenu.style.display === 'none' ? 'block' : 'none';
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                mobileMenu.style.display = 'none';
+            }
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            html.setAttribute('data-theme', savedTheme);
+        }
+        
+        themeToggle.addEventListener('click', function() {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Skill Bars Animation
+        function animateSkills() {
+            document.querySelectorAll('.skill-progress').forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                bar.style.width = width;
+            });
+        }
+
+        // Form Validation
+        const contactForm = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let isValid = true;
+            const fields = ['name', 'email', 'subject', 'message'];
+            
+            // Validate each field
+            fields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+                
+                if (!value) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else {
+                    field.classList.remove('is-invalid');
+                }
+                
+                // Email validation
+                if (fieldId === 'email' && value) {
+                    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailPattern.test(value)) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                }
+            });
+            
+            if (isValid) {
+                // Show loading spinner
+                document.getElementById('submitText').textContent = 'Sending...';
+                document.getElementById('submitSpinner').classList.remove('d-none');
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    document.getElementById('submitText').textContent = 'Send Message';
+                    document.getElementById('submitSpinner').classList.add('d-none');
+                    
+                    // Show success message
+                    successMessage.classList.add('show');
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.classList.remove('show');
+                    }, 5000);
+                }, 1500);
+            }
+        });
+
+        // Remove invalid class on input
+        document.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('is-invalid');
+            });
+        });
+
+        // Smooth scroll for anchor links within pages
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.length > 1) {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Add scroll padding for fixed navbar
+        document.documentElement.style.scrollPaddingTop = '80px';
+    </script>
+</body>
+</html>
